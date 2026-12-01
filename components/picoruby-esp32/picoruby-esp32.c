@@ -28,7 +28,11 @@
 #if defined(PICORB_VM_MRUBYC)
 #define HEAP_SIZE (1024 * 100)
 #elif defined(PICORB_VM_MRUBY)
+#if defined(CONFIG_BT_NIMBLE_ENABLED)
+#define HEAP_SIZE (1024 * 172)
+#else
 #define HEAP_SIZE (1024 * 220)
+#endif
 #endif
 #endif
 #endif

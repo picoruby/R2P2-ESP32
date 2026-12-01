@@ -42,6 +42,7 @@ else()
     -DMRBC_USE_FLOAT=2
     -DMRC_CUSTOM_ALLOC
     -DPICORB_VM_MRUBYC
+    -DMRBC_TASK_SCHEDULER_HOOK
   )
 endif()
 
@@ -65,6 +66,7 @@ set(LIBMRUBY_FILE ${PICORUBY_DIR}/build/${LIBMRUBY_PATH}/lib/libmruby.a)
 set(MRUBY_ENV
   MRUBY_CONFIG=${MRUBY_CONFIG_STRING}
   CONFIG_IDF_TARGET=${CONFIG_IDF_TARGET}
+  CONFIG_BT_NIMBLE_ENABLED=${CONFIG_BT_NIMBLE_ENABLED}
 )
 if(MRUBY_USE_WIFI)
   list(APPEND MRUBY_ENV USE_WIFI=${MRUBY_USE_WIFI})
@@ -132,6 +134,7 @@ idf_component_register(
     nvs_flash
     esp_psram
     esp_driver_usb_serial_jtag
+    bt
 )
 
 add_definitions(
