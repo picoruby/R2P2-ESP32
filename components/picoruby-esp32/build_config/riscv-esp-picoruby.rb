@@ -75,6 +75,11 @@ MRuby::CrossBuild.new('esp32-picoruby') do |conf|
   conf.gem core: 'picoruby-pwm'
   conf.gem core: 'picoruby-irq'
 
+  if ENV['CONFIG_BT_NIMBLE_ENABLED'] == 'y'
+    conf.gem core: 'picoruby-ble'
+    conf.gem core: 'picoruby-ble-uart'
+  end
+
   # others
   conf.gem core: 'picoruby-rmt'
   conf.gem core: 'picoruby-pulse_counter'
