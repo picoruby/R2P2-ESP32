@@ -284,6 +284,24 @@ DAP remote debugging over WiFi.
 >
 > Alternatively, run `rake setup_*` again with `USE_WIFI=1` already exported.
 
+### Enabling BLE (`sdkconfigs/bt_nimble`)
+
+BLE ([picoruby-ble](https://github.com/picoruby/picoruby/tree/master/mrbgems/picoruby-ble) and
+`picoruby-ble-uart`, on ESP-IDF's NimBLE host) is **not** compiled in by default. To enable it, add
+`sdkconfigs/bt_nimble` to `SDKCONFIG_DEFAULTS` before running `rake setup_*`:
+
+```sh
+$ export SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfigs/bt_nimble"
+$ rake setup_esp32s3
+$ rake build
+```
+
+If you already built without it, delete the `sdkconfig` file first (see
+[Hardware-specific Configuration](#hardware-specific-configuration)).
+
+The BLE build fits ESP32-S3 with both VMs, and ESP32-C3 and ESP32-C6 with FemtoRuby.
+ESP32-P4 has no Bluetooth.
+
 ### Flash and Monitor
 
 `rake flash`/`rake monitor` are implemented in plain Ruby by the [esp_flash](https://rubygems.org/gems/esp_flash)
