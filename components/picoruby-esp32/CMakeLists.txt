@@ -134,7 +134,6 @@ idf_component_register(
     nvs_flash
     esp_psram
     esp_driver_usb_serial_jtag
-    bt
 )
 
 add_definitions(
@@ -168,6 +167,9 @@ add_prebuilt_library(
 target_link_libraries(${COMPONENT_LIB} PRIVATE libmruby)
 if(CONFIG_ESP_WIFI_ENABLED AND DEFINED ENV{USE_WIFI})
   target_link_libraries(${COMPONENT_LIB} PRIVATE idf::esp_wifi)
+endif()
+if(CONFIG_BT_NIMBLE_ENABLED)
+  target_link_libraries(${COMPONENT_LIB} PRIVATE idf::bt)
 endif()
 target_include_directories(
   ${COMPONENT_LIB}
