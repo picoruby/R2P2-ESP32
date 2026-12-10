@@ -116,7 +116,7 @@ idf_component_register(
     ${COMPONENT_DIR}/picoruby/mrbgems/picoruby-mbedtls/lib/mbedtls/include
     ${COMPONENT_DIR}/picoruby/mrbgems/picoruby-littlefs/ports/esp32
     ${COMPONENT_DIR}/picoruby/mrbgems/mruby-compiler/include
-    ${COMPONENT_DIR}/picoruby/mrbgems/mruby-compiler/lib/prism/include
+    ${COMPONENT_DIR}/picoruby/mrbgems/mruby-compiler/vendor/prism/include
     ${COMPONENT_DIR}/picoruby/build/prism/include
     ${ADDITIONAL_INCLUDE_DIRS}
   PRIV_REQUIRES
@@ -175,7 +175,7 @@ target_include_directories(
   ${COMPONENT_LIB}
   PRIVATE
     ${COMPONENT_DIR}/picoruby/mrbgems/mruby-compiler/include
-    ${COMPONENT_DIR}/picoruby/mrbgems/mruby-compiler/lib/prism/include
+    ${COMPONENT_DIR}/picoruby/mrbgems/mruby-compiler/vendor/prism/include
     ${COMPONENT_DIR}/picoruby/build/prism/include
     ${ADDITIONAL_INCLUDE_DIRS}
 )
