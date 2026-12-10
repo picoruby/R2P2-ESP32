@@ -24,7 +24,7 @@ MRuby::CrossBuild.new('esp32-femtoruby') do |conf|
   conf.cc.defines << 'PM_ARENA_INITIAL_SIZE=2048'
   conf.cc.defines << 'PM_CONSTANT_POOL_MIN_CAPACITY=128'
   conf.cc.defines << 'USE_WIFI' if ENV['USE_WIFI']
-  conf.cc.defines << 'MAX_SYMBOLS_COUNT=2000' if ENV['CONFIG_BT_NIMBLE_ENABLED'] == 'y'
+  conf.cc.defines << 'MAX_SYMBOLS_COUNT=2000'
 
   conf.femtoruby(alloc_libc: false)
   conf.gembox 'minimum'
