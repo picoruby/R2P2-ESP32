@@ -370,6 +370,11 @@ conf.gem gemdir: File.expand_path('../../../mrbgems/picoruby-my_sensor', __dir__
 Then `require 'my_sensor'` on the device. A change to a build config or to anything under `mrbgems/`
 makes the next `rake build` rebuild libmruby.
 
+On the mruby VM, the gems in `lazy_gems` at the end of the build config (`picoruby-i2c`,
+`picoruby-socket`, ...) are initialized by `require` instead of at boot, which leaves more of the VM
+heap to a program that does not use them. A gem of yours that depends on one of them has to be in
+`lazy_gems` too (the build stops and says so otherwise), and has to `require` it.
+
 ### Uploading and Downloading Files from the Host
 
 `rake picomodem:put` / `rake picomodem:get` transfer a file over the serial port with the host

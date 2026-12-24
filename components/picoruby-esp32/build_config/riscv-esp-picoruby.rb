@@ -89,4 +89,20 @@ MRuby::CrossBuild.new('esp32-picoruby') do |conf|
   conf.gem core: 'picoruby-net-mqtt'
   conf.gem core: 'picoruby-net-ntp'
   conf.gem core: 'picoruby-adafruit_sk6812'
+
+  # Initialized by require, not at boot, so that a program pays VM heap only
+  # for the gems it uses (mruby's spec.lazy_init). mrblib/main_task.rb requires
+  # them for a program that uses their constants without a require.
+  # A gem that depends on one of these has to be lazy too: the build stops
+  # otherwise. Do not add a gem that adds methods to the class of another one
+  # (picoruby-irq: GPIO#irq), as nothing requires it when such a method is called.
+  lazy_gems = %w[
+    picoruby-picoline picoruby-vim
+    picoruby-i2c picoruby-spi picoruby-adc picoruby-uart picoruby-pwm
+    picoruby-rmt picoruby-pulse_counter picoruby-adafruit_sk6812
+    picoruby-socket picoruby-net-mqtt picoruby-net-ntp
+  ]
+  # picoruby-ble is initialized at boot and depends on these
+  lazy_gems += %w[picoruby-mbedtls picoruby-base64] unless ENV['CONFIG_BT_NIMBLE_ENABLED'] == 'y'
+  lazy_gems.each { |name| conf.gems[name].lazy_init = true }
 end
